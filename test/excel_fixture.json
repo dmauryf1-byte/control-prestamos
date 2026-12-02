@@ -1,0 +1,863 @@
+{
+"clients": [
+{
+"id": 1,
+"capital": 253339,
+"rate": 0.1
+},
+{
+"id": 2,
+"capital": 5500000,
+"rate": 0.1
+},
+{
+"id": 3,
+"capital": 2600000,
+"rate": 0.1
+},
+{
+"id": 4,
+"capital": 7000000,
+"rate": 0.1
+},
+{
+"id": 5,
+"capital": 9300000,
+"rate": 0.1
+},
+{
+"id": 6,
+"capital": 3500000,
+"rate": 0.1
+},
+{
+"id": 7,
+"capital": 2500000,
+"rate": 0.1
+},
+{
+"id": 8,
+"capital": 2600000,
+"rate": 0.1
+},
+{
+"id": 9,
+"capital": 5405000,
+"rate": 0.1
+},
+{
+"id": 10,
+"capital": 5300000,
+"rate": 0.1
+},
+{
+"id": 11,
+"capital": 2800000,
+"rate": 0.1
+},
+{
+"id": 12,
+"capital": 4200000,
+"rate": 0.1
+},
+{
+"id": 13,
+"capital": 9300000,
+"rate": 0.1
+},
+{
+"id": 14,
+"capital": 500000,
+"rate": 0.1
+},
+{
+"id": 15,
+"capital": 2200000,
+"rate": 0.1
+},
+{
+"id": 16,
+"capital": 600000,
+"rate": 0.1
+},
+{
+"id": 17,
+"capital": 500000,
+"rate": 0.1
+},
+{
+"id": 18,
+"capital": 3168000,
+"rate": 0.1
+},
+{
+"id": 19,
+"capital": 1178000,
+"rate": 0.1
+},
+{
+"id": 20,
+"capital": 377600,
+"rate": 0.1
+},
+{
+"id": 21,
+"capital": 0,
+"rate": 0.1
+},
+{
+"id": 22,
+"capital": 1000000,
+"rate": 0.1
+},
+{
+"id": 23,
+"capital": 1000000,
+"rate": 0.1
+},
+{
+"id": 24,
+"capital": 1500000,
+"rate": 0.1
+},
+{
+"id": 25,
+"capital": 3000000,
+"rate": 0.1
+}
+],
+"payments": [
+{
+"client_id": 1,
+"period": "2026-11",
+"amount": 0
+},
+{
+"client_id": 2,
+"period": "2026-11",
+"amount": 550000
+},
+{
+"client_id": 3,
+"period": "2026-11",
+"amount": 260000
+},
+{
+"client_id": 4,
+"period": "2026-11",
+"amount": 700000
+},
+{
+"client_id": 5,
+"period": "2026-11",
+"amount": 930000
+},
+{
+"client_id": 6,
+"period": "2026-11",
+"amount": 350000
+},
+{
+"client_id": 7,
+"period": "2026-11",
+"amount": 250000
+},
+{
+"client_id": 8,
+"period": "2026-11",
+"amount": 260000
+},
+{
+"client_id": 9,
+"period": "2026-11",
+"amount": 540500
+},
+{
+"client_id": 10,
+"period": "2026-11",
+"amount": 530000
+},
+{
+"client_id": 11,
+"period": "2026-11",
+"amount": 1280000
+},
+{
+"client_id": 12,
+"period": "2026-11",
+"amount": 420000
+},
+{
+"client_id": 13,
+"period": "2026-11",
+"amount": 850000
+},
+{
+"client_id": 14,
+"period": "2026-11",
+"amount": 0
+},
+{
+"client_id": 15,
+"period": "2026-11",
+"amount": 220000
+},
+{
+"client_id": 16,
+"period": "2026-11",
+"amount": 60000
+},
+{
+"client_id": 17,
+"period": "2026-11",
+"amount": 50000
+},
+{
+"client_id": 18,
+"period": "2026-11",
+"amount": 0
+},
+{
+"client_id": 19,
+"period": "2026-11",
+"amount": 120000
+},
+{
+"client_id": 20,
+"period": "2026-11",
+"amount": 0
+},
+{
+"client_id": 21,
+"period": "2026-11",
+"amount": 0
+},
+{
+"client_id": 22,
+"period": "2026-11",
+"amount": 0
+},
+{
+"client_id": 23,
+"period": "2026-11",
+"amount": 0
+},
+{
+"client_id": 24,
+"period": "2026-11",
+"amount": 980000
+},
+{
+"client_id": 25,
+"period": "2026-11",
+"amount": 0
+}
+],
+"expected": [
+{
+"period": "2026-11",
+"client_id": 1,
+"saldo": 253339,
+"interes": 25334,
+"pendiente": 0,
+"aInt": 0,
+"aCap": 0,
+"debe": 25334,
+"saldoFinal": 253339,
+"estado": "Debe interés"
+},
+{
+"period": "2026-11",
+"client_id": 2,
+"saldo": 5500000,
+"interes": 550000,
+"pendiente": 0,
+"aInt": 550000,
+"aCap": 0,
+"debe": 0,
+"saldoFinal": 5500000,
+"estado": "Al día"
+},
+{
+"period": "2026-11",
+"client_id": 3,
+"saldo": 2600000,
+"interes": 260000,
+"pendiente": 0,
+"aInt": 260000,
+"aCap": 0,
+"debe": 0,
+"saldoFinal": 2600000,
+"estado": "Al día"
+},
+{
+"period": "2026-11",
+"client_id": 4,
+"saldo": 7000000,
+"interes": 700000,
+"pendiente": 0,
+"aInt": 700000,
+"aCap": 0,
+"debe": 0,
+"saldoFinal": 7000000,
+"estado": "Al día"
+},
+{
+"period": "2026-11",
+"client_id": 5,
+"saldo": 9300000,
+"interes": 930000,
+"pendiente": 0,
+"aInt": 930000,
+"aCap": 0,
+"debe": 0,
+"saldoFinal": 9300000,
+"estado": "Al día"
+},
+{
+"period": "2026-11",
+"client_id": 6,
+"saldo": 3500000,
+"interes": 350000,
+"pendiente": 0,
+"aInt": 350000,
+"aCap": 0,
+"debe": 0,
+"saldoFinal": 3500000,
+"estado": "Al día"
+},
+{
+"period": "2026-11",
+"client_id": 7,
+"saldo": 2500000,
+"interes": 250000,
+"pendiente": 0,
+"aInt": 250000,
+"aCap": 0,
+"debe": 0,
+"saldoFinal": 2500000,
+"estado": "Al día"
+},
+{
+"period": "2026-11",
+"client_id": 8,
+"saldo": 2600000,
+"interes": 260000,
+"pendiente": 0,
+"aInt": 260000,
+"aCap": 0,
+"debe": 0,
+"saldoFinal": 2600000,
+"estado": "Al día"
+},
+{
+"period": "2026-11",
+"client_id": 9,
+"saldo": 5405000,
+"interes": 540500,
+"pendiente": 0,
+"aInt": 540500,
+"aCap": 0,
+"debe": 0,
+"saldoFinal": 5405000,
+"estado": "Al día"
+},
+{
+"period": "2026-11",
+"client_id": 10,
+"saldo": 5300000,
+"interes": 530000,
+"pendiente": 0,
+"aInt": 530000,
+"aCap": 0,
+"debe": 0,
+"saldoFinal": 5300000,
+"estado": "Al día"
+},
+{
+"period": "2026-11",
+"client_id": 11,
+"saldo": 2800000,
+"interes": 280000,
+"pendiente": 0,
+"aInt": 280000,
+"aCap": 1000000,
+"debe": 0,
+"saldoFinal": 1800000,
+"estado": "Abonó a capital"
+},
+{
+"period": "2026-11",
+"client_id": 12,
+"saldo": 4200000,
+"interes": 420000,
+"pendiente": 0,
+"aInt": 420000,
+"aCap": 0,
+"debe": 0,
+"saldoFinal": 4200000,
+"estado": "Al día"
+},
+{
+"period": "2026-11",
+"client_id": 13,
+"saldo": 9300000,
+"interes": 930000,
+"pendiente": 0,
+"aInt": 850000,
+"aCap": 0,
+"debe": 80000,
+"saldoFinal": 9300000,
+"estado": "Debe interés"
+},
+{
+"period": "2026-11",
+"client_id": 14,
+"saldo": 500000,
+"interes": 50000,
+"pendiente": 0,
+"aInt": 0,
+"aCap": 0,
+"debe": 50000,
+"saldoFinal": 500000,
+"estado": "Debe interés"
+},
+{
+"period": "2026-11",
+"client_id": 15,
+"saldo": 2200000,
+"interes": 220000,
+"pendiente": 0,
+"aInt": 220000,
+"aCap": 0,
+"debe": 0,
+"saldoFinal": 2200000,
+"estado": "Al día"
+},
+{
+"period": "2026-11",
+"client_id": 16,
+"saldo": 600000,
+"interes": 60000,
+"pendiente": 0,
+"aInt": 60000,
+"aCap": 0,
+"debe": 0,
+"saldoFinal": 600000,
+"estado": "Al día"
+},
+{
+"period": "2026-11",
+"client_id": 17,
+"saldo": 500000,
+"interes": 50000,
+"pendiente": 0,
+"aInt": 50000,
+"aCap": 0,
+"debe": 0,
+"saldoFinal": 500000,
+"estado": "Al día"
+},
+{
+"period": "2026-11",
+"client_id": 18,
+"saldo": 3168000,
+"interes": 316800,
+"pendiente": 0,
+"aInt": 0,
+"aCap": 0,
+"debe": 316800,
+"saldoFinal": 3168000,
+"estado": "Debe interés"
+},
+{
+"period": "2026-11",
+"client_id": 19,
+"saldo": 1178000,
+"interes": 117800,
+"pendiente": 0,
+"aInt": 117800,
+"aCap": 2200,
+"debe": 0,
+"saldoFinal": 1175800,
+"estado": "Abonó a capital"
+},
+{
+"period": "2026-11",
+"client_id": 20,
+"saldo": 377600,
+"interes": 37760,
+"pendiente": 0,
+"aInt": 0,
+"aCap": 0,
+"debe": 37760,
+"saldoFinal": 377600,
+"estado": "Debe interés"
+},
+{
+"period": "2026-11",
+"client_id": 21,
+"saldo": 0,
+"interes": 0,
+"pendiente": 0,
+"aInt": 0,
+"aCap": 0,
+"debe": 0,
+"saldoFinal": 0,
+"estado": "Pagado"
+},
+{
+"period": "2026-11",
+"client_id": 22,
+"saldo": 1000000,
+"interes": 100000,
+"pendiente": 0,
+"aInt": 0,
+"aCap": 0,
+"debe": 100000,
+"saldoFinal": 1000000,
+"estado": "Debe interés"
+},
+{
+"period": "2026-11",
+"client_id": 23,
+"saldo": 1000000,
+"interes": 100000,
+"pendiente": 0,
+"aInt": 0,
+"aCap": 0,
+"debe": 100000,
+"saldoFinal": 1000000,
+"estado": "Debe interés"
+},
+{
+"period": "2026-11",
+"client_id": 24,
+"saldo": 1500000,
+"interes": 150000,
+"pendiente": 0,
+"aInt": 150000,
+"aCap": 830000,
+"debe": 0,
+"saldoFinal": 670000,
+"estado": "Abonó a capital"
+},
+{
+"period": "2026-11",
+"client_id": 25,
+"saldo": 3000000,
+"interes": 300000,
+"pendiente": 0,
+"aInt": 0,
+"aCap": 0,
+"debe": 300000,
+"saldoFinal": 3000000,
+"estado": "Debe interés"
+},
+{
+"period": "2026-12",
+"client_id": 1,
+"saldo": 253339,
+"interes": 25334,
+"pendiente": 25334,
+"aInt": 0,
+"aCap": 0,
+"debe": 50668,
+"saldoFinal": 253339,
+"estado": "Sin registrar"
+},
+{
+"period": "2026-12",
+"client_id": 2,
+"saldo": 5500000,
+"interes": 550000,
+"pendiente": 0,
+"aInt": 0,
+"aCap": 0,
+"debe": 550000,
+"saldoFinal": 5500000,
+"estado": "Sin registrar"
+},
+{
+"period": "2026-12",
+"client_id": 3,
+"saldo": 2600000,
+"interes": 260000,
+"pendiente": 0,
+"aInt": 0,
+"aCap": 0,
+"debe": 260000,
+"saldoFinal": 2600000,
+"estado": "Sin registrar"
+},
+{
+"period": "2026-12",
+"client_id": 4,
+"saldo": 7000000,
+"interes": 700000,
+"pendiente": 0,
+"aInt": 0,
+"aCap": 0,
+"debe": 700000,
+"saldoFinal": 7000000,
+"estado": "Sin registrar"
+},
+{
+"period": "2026-12",
+"client_id": 5,
+"saldo": 9300000,
+"interes": 930000,
+"pendiente": 0,
+"aInt": 0,
+"aCap": 0,
+"debe": 930000,
+"saldoFinal": 9300000,
+"estado": "Sin registrar"
+},
+{
+"period": "2026-12",
+"client_id": 6,
+"saldo": 3500000,
+"interes": 350000,
+"pendiente": 0,
+"aInt": 0,
+"aCap": 0,
+"debe": 350000,
+"saldoFinal": 3500000,
+"estado": "Sin registrar"
+},
+{
+"period": "2026-12",
+"client_id": 7,
+"saldo": 2500000,
+"interes": 250000,
+"pendiente": 0,
+"aInt": 0,
+"aCap": 0,
+"debe": 250000,
+"saldoFinal": 2500000,
+"estado": "Sin registrar"
+},
+{
+"period": "2026-12",
+"client_id": 8,
+"saldo": 2600000,
+"interes": 260000,
+"pendiente": 0,
+"aInt": 0,
+"aCap": 0,
+"debe": 260000,
+"saldoFinal": 2600000,
+"estado": "Sin registrar"
+},
+{
+"period": "2026-12",
+"client_id": 9,
+"saldo": 5405000,
+"interes": 540500,
+"pendiente": 0,
+"aInt": 0,
+"aCap": 0,
+"debe": 540500,
+"saldoFinal": 5405000,
+"estado": "Sin registrar"
+},
+{
+"period": "2026-12",
+"client_id": 10,
+"saldo": 5300000,
+"interes": 530000,
+"pendiente": 0,
+"aInt": 0,
+"aCap": 0,
+"debe": 530000,
+"saldoFinal": 5300000,
+"estado": "Sin registrar"
+},
+{
+"period": "2026-12",
+"client_id": 11,
+"saldo": 1800000,
+"interes": 180000,
+"pendiente": 0,
+"aInt": 0,
+"aCap": 0,
+"debe": 180000,
+"saldoFinal": 1800000,
+"estado": "Sin registrar"
+},
+{
+"period": "2026-12",
+"client_id": 12,
+"saldo": 4200000,
+"interes": 420000,
+"pendiente": 0,
+"aInt": 0,
+"aCap": 0,
+"debe": 420000,
+"saldoFinal": 4200000,
+"estado": "Sin registrar"
+},
+{
+"period": "2026-12",
+"client_id": 13,
+"saldo": 9300000,
+"interes": 930000,
+"pendiente": 80000,
+"aInt": 0,
+"aCap": 0,
+"debe": 1010000,
+"saldoFinal": 9300000,
+"estado": "Sin registrar"
+},
+{
+"period": "2026-12",
+"client_id": 14,
+"saldo": 500000,
+"interes": 50000,
+"pendiente": 50000,
+"aInt": 0,
+"aCap": 0,
+"debe": 100000,
+"saldoFinal": 500000,
+"estado": "Sin registrar"
+},
+{
+"period": "2026-12",
+"client_id": 15,
+"saldo": 2200000,
+"interes": 220000,
+"pendiente": 0,
+"aInt": 0,
+"aCap": 0,
+"debe": 220000,
+"saldoFinal": 2200000,
+"estado": "Sin registrar"
+},
+{
+"period": "2026-12",
+"client_id": 16,
+"saldo": 600000,
+"interes": 60000,
+"pendiente": 0,
+"aInt": 0,
+"aCap": 0,
+"debe": 60000,
+"saldoFinal": 600000,
+"estado": "Sin registrar"
+},
+{
+"period": "2026-12",
+"client_id": 17,
+"saldo": 500000,
+"interes": 50000,
+"pendiente": 0,
+"aInt": 0,
+"aCap": 0,
+"debe": 50000,
+"saldoFinal": 500000,
+"estado": "Sin registrar"
+},
+{
+"period": "2026-12",
+"client_id": 18,
+"saldo": 3168000,
+"interes": 316800,
+"pendiente": 316800,
+"aInt": 0,
+"aCap": 0,
+"debe": 633600,
+"saldoFinal": 3168000,
+"estado": "Sin registrar"
+},
+{
+"period": "2026-12",
+"client_id": 19,
+"saldo": 1175800,
+"interes": 117580,
+"pendiente": 0,
+"aInt": 0,
+"aCap": 0,
+"debe": 117580,
+"saldoFinal": 1175800,
+"estado": "Sin registrar"
+},
+{
+"period": "2026-12",
+"client_id": 20,
+"saldo": 377600,
+"interes": 37760,
+"pendiente": 37760,
+"aInt": 0,
+"aCap": 0,
+"debe": 75520,
+"saldoFinal": 377600,
+"estado": "Sin registrar"
+},
+{
+"period": "2026-12",
+"client_id": 21,
+"saldo": 0,
+"interes": 0,
+"pendiente": 0,
+"aInt": 0,
+"aCap": 0,
+"debe": 0,
+"saldoFinal": 0,
+"estado": "Pagado"
+},
+{
+"period": "2026-12",
+"client_id": 22,
+"saldo": 1000000,
+"interes": 100000,
+"pendiente": 100000,
+"aInt": 0,
+"aCap": 0,
+"debe": 200000,
+"saldoFinal": 1000000,
+"estado": "Sin registrar"
+},
+{
+"period": "2026-12",
+"client_id": 23,
+"saldo": 1000000,
+"interes": 100000,
+"pendiente": 100000,
+"aInt": 0,
+"aCap": 0,
+"debe": 200000,
+"saldoFinal": 1000000,
+"estado": "Sin registrar"
+},
+{
+"period": "2026-12",
+"client_id": 24,
+"saldo": 670000,
+"interes": 67000,
+"pendiente": 0,
+"aInt": 0,
+"aCap": 0,
+"debe": 67000,
+"saldoFinal": 670000,
+"estado": "Sin registrar"
+},
+{
+"period": "2026-12",
+"client_id": 25,
+"saldo": 3000000,
+"interes": 300000,
+"pendiente": 300000,
+"aInt": 0,
+"aCap": 0,
+"debe": 600000,
+"saldoFinal": 3000000,
+"estado": "Sin registrar"
+}
+],
+"liq": {
+"cobrado": 6518300,
+"mi": 1955490,
+"capital": 1832200
+}
+}

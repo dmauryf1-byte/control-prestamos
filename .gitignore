@@ -1,0 +1,11 @@
+node_modules
+dist
+.env
+.env.local
+
+.vercel
+
+# datos reales de clientes: nunca a GitHub
+supabase/privado/
+*.xlsx
+*.csv
