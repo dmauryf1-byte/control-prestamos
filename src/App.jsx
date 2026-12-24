@@ -5,6 +5,8 @@ import { money, today, fmtDate, fmtDay, fmtLong, daysBetween, initials, Icon, Go
 // Chart library is big: load it after the rest of the page.
 const History = lazy(() => import('./History.jsx'))
 
+const IDLE_KEY = 'lastActive', IDLE_MS = 45 * 60e3
+
 export default function App() {
   const [session, setSession] = useState(undefined)
   useEffect(() => {
@@ -21,6 +23,7 @@ export default function App() {
 function Login() {
   const [email, setEmail] = useState(''), [password, setPassword] = useState('')
   const [msg, setMsg] = useState(null), [busy, setBusy] = useState(false)
+  useEffect(() => localStorage.removeItem(IDLE_KEY), []) // a fresh login starts a fresh idle clock
   async function submit(e, signUp) {
     e.preventDefault(); setBusy(true); setMsg(null)
     const { error } = signUp
@@ -75,6 +78,8 @@ function Main({ session }) {
   // Account being viewed: always starts on your own (so a payment never lands in another account by accident).
   const [owner, setOwner] = useState(me)
   const [admin, setAdmin] = useState(null) // null = not admin, else list of account owners
+  const [names, setNames] = useState({}) // email -> display name (RLS: own row, or all for admin)
+  const nameOf = e => names[e] || e
 
   // full = also re-check access; after a save we only refetch the data (RLS still guards every query).
   async function load(view = owner, full = true) {
@@ -82,6 +87,8 @@ function Main({ session }) {
       const a = await supabase.from('allowed_users').select().eq('email', me).maybeSingle()
       if (a.error) return setError(a.error.message)
       if (!a.data) return setError(`El correo ${session.user.email} no tiene acceso a esta aplicación.`)
+      const n = await supabase.from('allowed_users').select('email, name')
+      setNames(Object.fromEntries((n.data ?? []).filter(x => x.name).map(x => [x.email, x.name])))
       if (a.data.is_admin) {
         const all = await supabase.from('settings').select('owner').order('owner')
         setAdmin(all.data?.map(x => x.owner) ?? [me])
@@ -101,6 +108,17 @@ function Main({ session }) {
     setDb({ settings: s.data, clients: c.data, payments: p.data, liqs: l.data })
   }
   useEffect(() => { load() }, [])
+  // Sign out after 45 min without activity. Kept in localStorage so it also counts while the tab or laptop was closed.
+  useEffect(() => {
+    const last = () => +localStorage.getItem(IDLE_KEY) || Date.now()
+    const check = () => Date.now() - last() > IDLE_MS && supabase.auth.signOut()
+    const touch = () => { if (check()) return; if (Date.now() - last() > 15e3 || !localStorage.getItem(IDLE_KEY)) localStorage.setItem(IDLE_KEY, Date.now()) }
+    touch()
+    const evs = ['pointerdown', 'keydown', 'scroll', 'mousemove', 'touchstart']
+    evs.forEach(e => addEventListener(e, touch, { passive: true }))
+    const t = setInterval(check, 30e3)
+    return () => { clearInterval(t); evs.forEach(e => removeEventListener(e, touch)) }
+  }, [])
   function switchOwner(o) {
     setDb(null); setOwner(o); setTab('dashboard'); setClientView(null); load(o)
   }
@@ -126,7 +144,7 @@ function Main({ session }) {
   const accountPicker = cls => admin && (
     <label className={cls}>Cuenta (administrador)
       <select value={owner} onChange={e => switchOwner(e.target.value)}>
-        {admin.map(o => <option key={o} value={o}>{o === me ? 'Mi cuenta' : o}</option>)}
+        {admin.map(o => <option key={o} value={o}>{o === me ? `${nameOf(me)} (yo)` : nameOf(o)}</option>)}
       </select>
     </label>)
   const go = t => { setTab(t); setClientView(null); window.scrollTo(0, 0) }
@@ -144,14 +162,14 @@ function Main({ session }) {
         <button className="btn accent rail-pay" onClick={() => setPayFor('new')}><Icon name="plus" />Registrar pago</button>
         {accountPicker('rail-admin')}
         <div className="rail-user">
-          <span className="avatar">{initials(session.user.user_metadata?.full_name || session.user.email)}</span>
-          <span className="rail-email" title={session.user.email}>{session.user.email}</span>
+          <span className="avatar">{initials(names[me] || session.user.user_metadata?.full_name || session.user.email)}</span>
+          <span className="rail-email" title={session.user.email}>{nameOf(me)}</span>
           <button className="icon-btn" title="Cerrar sesión" aria-label="Cerrar sesión" onClick={() => supabase.auth.signOut()}><Icon name="out" /></button>
         </div>
       </aside>
       <main className="content">
         {accountPicker('rail-admin top-admin')}
-        {owner !== me && <div className="admin-banner"><Icon name="alert" />Estás viendo la cuenta de <b>{owner}</b> como administrador. Lo que registres queda en esa cuenta.
+        {owner !== me && <div className="admin-banner"><Icon name="alert" />Estás viendo la cuenta de <b>{nameOf(owner)}</b> como administrador. Lo que registres queda en esa cuenta.
           <button className="btn small" onClick={() => switchOwner(me)}>Volver a mi cuenta</button></div>}
         {tab === 'dashboard' && <Dashboard {...ctx} />}
         {tab === 'clientes' && (clientView ? <ClientDetail {...ctx} id={clientView} back={() => setClientView(null)} /> : <Clients {...ctx} />)}

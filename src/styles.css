@@ -100,10 +100,10 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .rail nav button:hover { background: rgba(255,255,255,.06); color: #fff; }
 .rail nav button.active { background: rgba(255,255,255,.1); color: #fff; box-shadow: inset 3px 0 0 var(--money); }
 .rail-pay { width: 100%; }
-.rail-admin { display: grid; gap: 6px; font-size: .75rem; color: #9fb0cc; padding: 0 4px; }
+.rail-admin { display: grid; gap: 6px; font-size: .75rem; color: #9fb0cc; padding: 0 4px; min-width: 0; }
 .top-admin { display: none; }
 .amount-echo { margin-left: 8px; color: var(--money); }
-.rail-admin select { background: #1f2f52; color: #fff; border: 1px solid rgba(255,255,255,.15); border-radius: 8px; padding: 8px; font-size: .85rem; }
+.rail-admin select { background: #1f2f52; color: #fff; border: 1px solid rgba(255,255,255,.15); border-radius: 8px; padding: 8px; font-size: .85rem; width: 100%; min-width: 0; text-overflow: ellipsis; }
 .admin-banner { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; background: var(--wait-soft); color: var(--wait); border: 1px solid #efd9a8; border-radius: 10px; padding: 10px 14px; margin-bottom: 18px; font-size: .9rem; }
 .admin-banner b { color: var(--ink); }
 .admin-banner .btn { margin-left: auto; }
