@@ -55,3 +55,14 @@ test('capital payment: next month interest is rate × new capital', () => {
   assert.equal(r[1].interes, interestOn(r[0].saldoFinal, c.rate))
   assert.equal(r[1].interes, 190000)
 })
+
+test('desembolso adicional: interest from its period on the new balance (caso Angie)', () => {
+  const c = { id: 1, capital: 2000000, rate: 0.1 }
+  const r = ledger([c], [
+    { client_id: 1, period: '2026-12', amount: 400000 },
+    { client_id: 1, period: '2027-01', amount: 600000, kind: 'desembolso' },
+  ], periodRange('2026-12', '2027-01'))[1]
+  assert.deepEqual([r[0].interes, r[0].aInt, r[0].aCap, r[0].saldoFinal], [200000, 200000, 200000, 1800000])
+  assert.deepEqual([r[1].saldo, r[1].interes, r[1].abono], [2400000, 240000, undefined])
+  assert.equal(liquidacion({ 1: r }, '2027-01').recaudado, 0) // a disbursement is not money collected
+})

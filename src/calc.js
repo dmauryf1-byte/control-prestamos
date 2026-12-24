@@ -42,18 +42,21 @@ export function periodRange(from, to) {
 
 // rows[clientId] = [{period, saldo, interes, pendiente, total, abono, aInt, aCap, debe, saldoFinal, estado}]
 export function ledger(clients, payments, periods) {
-  const byKey = {}
+  // kind 'desembolso' = more money lent: adds to capital from its period on, so that month's interest is on the new balance.
+  const byKey = {}, lent = {}
   for (const p of payments) {
     const k = `${p.client_id}|${p.period}`
-    byKey[k] = (byKey[k] ?? 0) + Number(p.amount)
+    const map = p.kind === 'desembolso' ? lent : byKey
+    map[k] = (map[k] ?? 0) + Number(p.amount)
   }
   const rows = {}
   for (const c of clients) {
     rows[c.id] = []
-    let capPaid = 0, intGen = 0, intPaid = 0
+    let capPaid = 0, capLent = 0, intGen = 0, intPaid = 0
     for (const period of periods) {
+      capLent += lent[`${c.id}|${period}`] ?? 0
       if (c.active_from && period < c.active_from) continue
-      const saldo = Number(c.capital) - capPaid
+      const saldo = Number(c.capital) + capLent - capPaid
       const interes = interestOn(saldo, c.rate)
       const pendiente = intGen - intPaid
       const total = interes + pendiente

@@ -72,6 +72,7 @@ function Main({ session }) {
   const [db, setDb] = useState(null), [error, setError] = useState('')
   const [tab, setTab] = useState('dashboard')
   const [payFor, setPayFor] = useState(null)
+  const [lendFor, setLendFor] = useState(null)
   const [clientView, setClientView] = useState(null)
   const [toast, setToast] = useState('')
   const me = session.user.email.toLowerCase()
@@ -148,7 +149,7 @@ function Main({ session }) {
       </select>
     </label>)
   const go = t => { setTab(t); setClientView(null); window.scrollTo(0, 0) }
-  const ctx = { db, calc, owner, reload: () => load(owner, false), notify: setToast, openPay: setPayFor, openClient: id => { setClientView(id); setTab('clientes'); window.scrollTo(0, 0) } }
+  const ctx = { db, calc, owner, reload: () => load(owner, false), notify: setToast, openPay: setPayFor, openLend: setLendFor, openClient: id => { setClientView(id); setTab('clientes'); window.scrollTo(0, 0) } }
   return (
     <div className="shell">
       <aside className="rail">
@@ -177,6 +178,7 @@ function Main({ session }) {
       </main>
       <button className="fab" aria-label="Registrar pago" onClick={() => setPayFor('new')}><Icon name="plus" size={24} /></button>
       {payFor && <PaymentModal {...ctx} clientId={payFor === 'new' ? null : payFor} close={() => setPayFor(null)} />}
+      {lendFor && <PaymentModal {...ctx} clientId={lendFor} lend close={() => setLendFor(null)} />}
       {toast && <div className="toast" role="status"><Icon name="check" />{toast}</div>}
     </div>
   )
@@ -423,7 +425,7 @@ function Clients({ db, calc, openClient }) {
   )
 }
 
-function ClientDetail({ db, calc, owner, id, back, reload, openPay, notify }) {
+function ClientDetail({ db, calc, owner, id, back, reload, openPay, openLend, notify }) {
   const c = db.clients.find(x => x.id === id)
   const [edit, setEdit] = useState(id === 'new')
   if (edit) return <ClientForm client={c} owner={owner} socioStart={db.settings.start_period}
@@ -436,10 +438,11 @@ function ClientDetail({ db, calc, owner, id, back, reload, openPay, notify }) {
   const pays = db.payments.filter(p => p.client_id === c.id).slice().reverse()
   const pagados = rows.reduce((s, r) => s + r.aInt, 0)
   async function del(p) {
-    if (!confirm(`¿Borrar el pago de ${money(Number(p.amount))} del ${fmtDate(p.paid_on)}? Los cálculos se rehacen sin él.`)) return
+    const what = p.kind === 'desembolso' ? 'el desembolso' : 'el pago'
+    if (!confirm(`¿Borrar ${what} de ${money(Number(p.amount))} del ${fmtDate(p.paid_on)}? Los cálculos se rehacen sin él.`)) return
     const { error } = await supabase.from('payments').delete().eq('id', p.id)
     if (error) return alert(error.message)
-    await reload(); notify('Pago borrado')
+    await reload(); notify(p.kind === 'desembolso' ? 'Desembolso borrado' : 'Pago borrado')
   }
   return (
     <>
@@ -454,6 +457,7 @@ function ClientDetail({ db, calc, owner, id, back, reload, openPay, notify }) {
         </div>
         <div className="row">
           <button className="btn" onClick={() => setEdit(true)}><Icon name="edit" />Editar</button>
+          <button className="btn" onClick={() => openLend(c.id)}><Icon name="plus" />Desembolso</button>
           <button className="btn primary" onClick={() => openPay(c.id)}><Icon name="plus" />Registrar pago</button>
         </div>
       </header>
@@ -491,12 +495,12 @@ function ClientDetail({ db, calc, owner, id, back, reload, openPay, notify }) {
       </section>
 
       <section className="panel">
-        <div className="panel-head"><h2>Pagos registrados</h2><span className="muted">{pays.length}</span></div>
+        <div className="panel-head"><h2>Pagos y desembolsos</h2><span className="muted">{pays.length}</span></div>
         {pays.length ? (
           <ul className="pay-list">{pays.map(p => (
             <li key={p.id}>
-              <div><b>{money(Number(p.amount))}</b><span className="muted">{fmtDate(p.paid_on)} · liquidación de {fmtDate(p.period)}{p.note ? ` · ${p.note}` : ''}</span></div>
-              <button className="icon-btn danger" aria-label="Borrar pago" title="Borrar pago" onClick={() => del(p)}><Icon name="x" /></button>
+              <div><b>{p.kind === 'desembolso' ? `Desembolso +${money(Number(p.amount))}` : money(Number(p.amount))}</b><span className="muted">{fmtDate(p.paid_on)} · liquidación de {fmtDate(p.period)}{p.note ? ` · ${p.note}` : ''}</span></div>
+              <button className="icon-btn danger" aria-label="Borrar" title="Borrar" onClick={() => del(p)}><Icon name="x" /></button>
             </li>))}
           </ul>) : <p className="empty-row">Todavía no hay pagos. Usa "Registrar pago" cuando {c.name.split(' ')[0]} te pague.</p>}
       </section>
@@ -548,7 +552,7 @@ function ClientForm({ client, owner, socioStart, done, deleted, cancel }) {
           <label className="field">Observaciones<textarea rows="2" value={f.notes ?? ''} onChange={set('notes')} /></label>
           <label className="check"><input type="checkbox" checked={f.verified} onChange={set('verified')} />Revisé su documento y sus datos</label>
         </fieldset>
-        {client && <p className="notice">Si cambias el valor prestado o el interés, se recalcula todo su historial, igual que en el Excel.</p>}
+        {client && <p className="notice">Si cambias el valor prestado o el interés, se recalcula todo su historial, igual que en el Excel. Si le prestas más dinero, no cambies el valor prestado: usa "Desembolso" en su ficha.</p>}
         {err && <p className="notice bad" role="alert">{err}</p>}
         <div className="form-actions">
           {client ? <button type="button" className="btn danger" onClick={remove}>Eliminar cliente</button> : <span />}
@@ -561,7 +565,7 @@ function ClientForm({ client, owner, socioStart, done, deleted, cancel }) {
 
 /* ---------------- Pago ---------------- */
 
-function PaymentModal({ db, calc, owner, clientId, close, reload, notify }) {
+function PaymentModal({ db, calc, owner, clientId, lend, close, reload, notify }) {
   const [cid, setCid] = useState(clientId ?? db.clients[0]?.id ?? '')
   const [amount, setAmount] = useState(''), [date, setDate] = useState(today()), [note, setNote] = useState('')
   const [period, setPeriod] = useState(periodOf(today(), calc.socioDay))
@@ -574,40 +578,45 @@ function PaymentModal({ db, calc, owner, clientId, close, reload, notify }) {
     if (!client) return null
     const periods = calc.periods.includes(period) ? calc.periods : periodRange(calc.periods[0], period > calc.periods.at(-1) ? period : calc.periods.at(-1))
     const before = ledger([client], db.payments, periods)[client.id].find(r => r.period === period)
-    const after = ledger([client], [...db.payments, { client_id: client.id, period, amount: Number(amount) || 0 }], periods)[client.id].find(r => r.period === period)
+    const after = ledger([client], [...db.payments, { client_id: client.id, period, amount: Number(amount) || 0, kind: lend ? 'desembolso' : 'pago' }], periods)[client.id].find(r => r.period === period)
     return before && after ? { before, after, aInt: after.aInt - before.aInt, aCap: after.aCap - before.aCap } : null
   }, [client, period, amount, db, calc])
 
   async function save(e) {
     e.preventDefault(); setBusy(true)
-    const { error } = await supabase.from('payments').insert({ owner, client_id: client.id, amount: Number(amount), paid_on: date, period, note: note || null })
+    const { error } = await supabase.from('payments').insert({ owner, client_id: client.id, amount: Number(amount), paid_on: date, period, note: note || null, kind: lend ? 'desembolso' : 'pago' })
     setBusy(false)
     if (error) return setErr(error.message)
-    await reload(); notify(`Pago de ${money(Number(amount))} registrado`); close()
+    await reload(); notify(`${lend ? 'Desembolso' : 'Pago'} de ${money(Number(amount))} registrado`); close()
   }
   const periodOptions = [...new Set([...calc.periods, periodOf(date, calc.socioDay)])].sort()
   const n = Number(amount) || 0
   return (
     <div className="overlay" onClick={e => e.target === e.currentTarget && close()}>
       <form className="modal" onSubmit={save} role="dialog" aria-modal="true" aria-labelledby="pay-title">
-        <div className="modal-head"><h2 id="pay-title">Registrar pago</h2><button type="button" className="icon-btn" aria-label="Cerrar" onClick={close}><Icon name="x" /></button></div>
+        <div className="modal-head"><h2 id="pay-title">{lend ? 'Desembolso adicional' : 'Registrar pago'}</h2><button type="button" className="icon-btn" aria-label="Cerrar" onClick={close}><Icon name="x" /></button></div>
         <label className="field">Cliente<select className="select" value={cid} onChange={e => setCid(e.target.value)}>{db.clients.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}</select></label>
-        <label className="field amount">Valor recibido{n > 0 && <b className="amount-echo">{money(n)}</b>}
+        <label className="field amount">{lend ? 'Valor prestado adicional' : 'Valor recibido'}{n > 0 && <b className="amount-echo">{money(n)}</b>}
           <span className="amount-input"><span>$</span><input required autoFocus type="number" inputMode="numeric" min="1" step="1" value={amount} onChange={e => setAmount(e.target.value)} placeholder="0" /></span>
         </label>
-        {preview?.before.debe > 0 && (
+        {!lend && preview?.before.debe > 0 && (
           <div className="quick">
             <button type="button" className="chip-btn" onClick={() => setAmount(String(preview.before.debe))}>Interés pendiente · {money(preview.before.debe)}</button>
             <button type="button" className="chip-btn" onClick={() => setAmount(String(preview.before.debe + preview.before.saldo))}>Pagar todo · {money(preview.before.debe + preview.before.saldo)}</button>
           </div>)}
         <div className="form-grid">
-          <label className="field">Fecha del pago<input required type="date" value={date} onChange={e => { setDate(e.target.value); setPeriod(periodOf(e.target.value, calc.socioDay)) }} /></label>
-          <label className="field">Entra en la liquidación del
+          <label className="field">{lend ? 'Fecha del desembolso' : 'Fecha del pago'}<input required type="date" value={date} onChange={e => { setDate(e.target.value); setPeriod(periodOf(e.target.value, calc.socioDay)) }} /></label>
+          <label className="field">{lend ? 'Cobra interés desde la liquidación del' : 'Entra en la liquidación del'}
             <select className="select" value={period} onChange={e => setPeriod(e.target.value)}>{periodOptions.map(p => <option key={p} value={p}>{fmtDate(liqDate(p, calc.socioDay))}</option>)}</select>
           </label>
         </div>
         <label className="field">Nota (opcional)<input value={note} onChange={e => setNote(e.target.value)} placeholder="Ej. transferencia Nequi" /></label>
-        {preview && n > 0 && (
+        {lend && preview && n > 0 && (
+          <div className="preview"><dl>
+            <div><dt>Nuevo saldo de capital</dt><dd>{money(preview.after.saldo)}</dd></div>
+            <div><dt>Interés de esa liquidación</dt><dd>{money(preview.after.interes)}</dd></div>
+          </dl></div>)}
+        {!lend && preview && n > 0 && (
           <div className="preview">
             <div className="split-bar thin">
               {preview.aInt > 0 && <span className="int" style={{ flex: preview.aInt }} />}
@@ -622,7 +631,7 @@ function PaymentModal({ db, calc, owner, clientId, close, reload, notify }) {
             {n > preview.aInt + preview.aCap && <p className="notice bad">El pago supera lo que debe. Sobran {money(n - preview.aInt - preview.aCap)} que no se aplican, igual que en el Excel.</p>}
           </div>)}
         {err && <p className="notice bad" role="alert">{err}</p>}
-        <div className="modal-actions"><button type="button" className="btn" onClick={close}>Cancelar</button><button className="btn primary" disabled={busy || !client}>{busy ? 'Guardando…' : 'Registrar pago'}</button></div>
+        <div className="modal-actions"><button type="button" className="btn" onClick={close}>Cancelar</button><button className="btn primary" disabled={busy || !client}>{busy ? 'Guardando…' : lend ? 'Registrar desembolso' : 'Registrar pago'}</button></div>
       </form>
     </div>
   )
@@ -698,7 +707,7 @@ const ACCION = { INSERT: 'creó', UPDATE: 'cambió', DELETE: 'borró' }
 function describe(e, db) {
   const r = e.despues ?? e.antes
   const who = id => db.clients.find(c => c.id === id)?.name ?? (e.tabla === 'clients' ? r.name : `cliente #${id}`)
-  if (e.tabla === 'payments') return `pago de ${money(Number(r.amount))} · ${who(r.client_id)} · ${fmtDate(r.paid_on)}`
+  if (e.tabla === 'payments') return `${r.kind === 'desembolso' ? 'desembolso' : 'pago'} de ${money(Number(r.amount))} · ${who(r.client_id)} · ${fmtDate(r.paid_on)}`
   if (e.tabla === 'clients') {
     const changed = e.antes && e.despues ? Object.keys(e.despues).filter(k => JSON.stringify(e.antes[k]) !== JSON.stringify(e.despues[k])) : []
     return `cliente ${r.name}${changed.length ? ` (${changed.join(', ')})` : ''}`
